@@ -1,0 +1,6 @@
+{
+  "name": "استعلام درجات الحضور العملي",
+  "description": "بوابة استعلام إلكترونية متكاملة لدرجات الحضور العملي لطلبة قسم تقنيات الأشعة - المرحلة الثالثة (المجموعات G1 حتى G8).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
