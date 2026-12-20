@@ -21,9 +21,1509 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --canvas: #f3f6f9;
+        --surface: #ffffff;
+        --surface-subtle: #f7f9fc;
+        --line: #e2e8f0;
+        --line-strong: #cbd5e1;
+
+        --ink: #0f2537;
+        --ink-secondary: #475f75;
+        --ink-muted: #647b90;
+
+        --accent: #0b5d8f;
+        --accent-hover: #084970;
+        --accent-soft: #e9f3fa;
+
+        --score-full: #0c6e60;
+        --score-low: #b42318;
+        --score-low-bg: #fef3f2;
+        --score-low-border: #f3c6c2;
+        --score-mid: #9a5b00;
+        --score-mid-bg: #fffaf0;
+        --score-mid-border: #f1dcb0;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: var(--font-sans);
+        background-color: var(--canvas);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background-color: var(--canvas);
+        background-image:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(11, 93, 143, 0.09), transparent 65%),
+          radial-gradient(ellipse 60% 40% at 85% 100%, rgba(12, 110, 96, 0.05), transparent 60%);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .page {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        padding: 32px 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+      }
+
+      .eyebrow-sep {
+        margin: 0 8px;
+        color: var(--ink-muted);
+      }
+
+      .title {
+        margin: 10px auto 0;
+        max-width: 24rem;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .subtitle {
+        margin: 12px auto 0;
+        max-width: 24rem;
+        font-size: 0.875rem;
+        line-height: 1.7;
+        color: var(--ink-secondary);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 24px;
+        padding: 16px;
+        box-shadow: 0 14px 40px -20px rgba(15, 37, 55, 0.16);
+      }
+
+      .search-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: var(--ink-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        min-height: 52px;
+        border: 1px solid rgba(203, 213, 225, 0.9);
+        border-radius: 16px;
+        background: var(--surface-subtle);
+        padding: 14px 48px;
+        font-size: 1rem;
+        color: var(--ink);
+        transition: border-color 150ms ease, background-color 150ms ease;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .search-input::-webkit-search-cancel-button,
+      .search-input::-webkit-search-decoration {
+        display: none;
+      }
+
+      .search-input::placeholder {
+        color: var(--ink-muted);
+      }
+
+      .search-input:focus {
+        border-color: var(--accent);
+        background: var(--surface);
+        outline: none;
+      }
+
+      .clear-btn {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--ink-muted);
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .clear-btn:hover {
+        background: rgba(226, 232, 240, 0.55);
+        color: var(--ink);
+      }
+
+      .clear-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        min-height: 50px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 12px 24px;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 8px 20px -8px rgba(11, 93, 143, 0.55);
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      .submit-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .submit-btn:active {
+        transform: scale(0.99);
+      }
+
+      .notice {
+        margin-top: 16px;
+        border-radius: 16px;
+        padding: 12px 16px;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .notice-error {
+        border: 1px solid var(--score-low-border);
+        background: var(--score-low-bg);
+        color: var(--score-low);
+      }
+
+      .notice-empty {
+        border: 1px solid var(--score-mid-border);
+        background: var(--score-mid-bg);
+        color: var(--score-mid);
+        font-weight: 400;
+      }
+
+      .suggestions {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        max-height: 256px;
+        overflow-y: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+
+      .suggestions li + li {
+        border-top: 1px solid var(--line);
+      }
+
+      .suggestion-btn {
+        width: 100%;
+        min-height: 50px;
+        border: 0;
+        background: transparent;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+
+      .suggestion-btn:hover {
+        background: var(--surface-subtle);
+      }
+
+      .suggestion-btn.is-active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .suggestion-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .suggestion-name mark {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+        border-radius: 3px;
+        padding: 0 2px;
+      }
+
+      .suggestion-arrow {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--ink-muted);
+      }
+
+      .suggestion-btn.is-active .suggestion-arrow {
+        color: var(--accent);
+      }
+
+      .result-card {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        background: var(--surface);
+        box-shadow: 0 18px 46px -22px rgba(15, 37, 55, 0.2);
+        animation: scoreReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .result-body {
+        padding: 32px 24px 28px;
+        text-align: center;
+      }
+
+      .result-kicker {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .result-name {
+        margin: 6px 0 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .result-divider {
+        width: 80px;
+        height: 1px;
+        margin: 24px auto;
+        border-radius: 999px;
+      }
+
+      .result-label {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .score-row {
+        margin-top: 12px;
+        display: inline-flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        direction: ltr;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-value {
+        font-family: var(--font-mono);
+        font-size: 4rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .score-max {
+        font-family: var(--font-mono);
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .tone-full .score-value { color: var(--score-full); }
+      .tone-full .result-divider { background: rgba(12, 110, 96, 0.2); }
+
+      .tone-good .score-value { color: var(--accent); }
+      .tone-good .result-divider { background: rgba(11, 93, 143, 0.2); }
+
+      .tone-mid .score-value { color: var(--score-mid); }
+      .tone-mid .result-divider { background: rgba(154, 91, 0, 0.2); }
+
+      .tone-low .score-value { color: var(--score-low); }
+      .tone-low .result-divider { background: rgba(180, 35, 24, 0.2); }
+
+      .result-footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface-subtle);
+        padding: 14px 20px;
+        text-align: center;
+      }
+
+      .reset-btn {
+        min-height: 42px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 8px 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .reset-btn:hover {
+        background: var(--surface);
+        color: var(--accent);
+      }
+
+      .reset-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .page-footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @keyframes scoreReveal {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (min-width: 640px) {
+        .page {
+          padding: 48px 24px;
+        }
+        .hero {
+          margin-bottom: 32px;
+        }
+        .eyebrow {
+          font-size: 0.875rem;
+        }
+        .title {
+          font-size: 2rem;
+        }
+        .subtitle {
+          font-size: 0.94rem;
+        }
+        .card {
+          padding: 24px;
+        }
+        .result-body {
+          padding: 36px 32px 32px;
+        }
+        .result-name {
+          font-size: 1.5rem;
+        }
+        .score-value {
+          font-size: 4.5rem;
+        }
+        .score-max {
+          font-size: 1.75rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .result-card {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="page">
+      <main class="container">
+        <section aria-label="البحث عن الدرجة">
+          <header class="hero">
+            <p class="eyebrow">
+              قسم تقنيات الأشعة<span class="eyebrow-sep" aria-hidden="true">·</span>المرحلة الثالثة
+            </p>
+            <h1 class="title">استعلام درجات مادة المخاطر العملي</h1>
+            <p class="subtitle">ابحث بالاسم الأول أو الثاني أو الكامل لاستعراض درجة مادة المخاطر العملي</p>
+          </header>
+
+          <div class="card">
+            <form id="searchForm" class="search-form" novalidate>
+              <div class="input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  id="searchInput"
+                  class="search-input"
+                  type="search"
+                  placeholder="اكتب اسم الطالب هنا..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="اسم الطالب"
+                  aria-autocomplete="list"
+                  aria-controls="suggestionsList"
+                />
+                <button
+                  id="clearBtn"
+                  class="clear-btn hidden"
+                  type="button"
+                  aria-label="مسح الاسم"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+              <button type="submit" class="submit-btn">عرض الدرجة</button>
+            </form>
+
+            <div id="validationBox" class="notice notice-error hidden" role="alert"></div>
+            <div id="emptyBox" class="notice notice-empty hidden">
+              لم يتم العثور على طالب بهذا الاسم. جرّب كتابة الاسم الأول أو جزء منه.
+            </div>
+            <ul id="suggestionsList" class="suggestions hidden" role="listbox" aria-label="الأسماء المطابقة"></ul>
+          </div>
+        </section>
+
+        <div id="resultWrap" class="hidden">
+          <article id="resultCard" class="result-card" aria-live="polite">
+            <div class="result-body">
+              <p class="result-kicker">اسم الطالب</p>
+              <h2 id="resultName" class="result-name"></h2>
+              <div class="result-divider" aria-hidden="true"></div>
+              <p class="result-label">درجة مادة المخاطر العملي</p>
+              <div id="scoreRow" class="score-row">
+                <span id="resultScore" class="score-value">0</span>
+                <span class="score-max">/ 5</span>
+              </div>
+            </div>
+            <div class="result-footer">
+              <button id="resetBtn" type="button" class="reset-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>بحث عن اسم آخر</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="page-footer">قسم تقنيات الأشعة — المرحلة الثالثة</footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // [اسم الطالب, الدرجة من 5]
+        const RAW_RECORDS = [
+        ["ابتسام خضير عباس علي",4],
+        ["ابرار شرهان جويد كطامي",3],
+        ["ابراهيم عبد القادر عبد النبي غويض",0],
+        ["ابو الحسن عبد الرزاق عريبي عويد",4],
+        ["احمد حسين ذياب منشد",3],
+        ["احمد صباح غالي عذافة",3],
+        ["اضياف عزيز جبار مري",4],
+        ["ام البنين زكي ماهر جاسم",0],
+        ["انس شمال حسناوي محيسن",3],
+        ["ايات جواد كاظم سعود",3],
+        ["ايات فرحان سهر عوده",4],
+        ["باقر كريم عباس جبر",4],
+        ["بتول جبار كماز عطشان",2],
+        ["بنين ستار جبار طارش",0],
+        ["بنين علي جاسم حميد",5],
+        ["بنين علي عبد عايد",3],
+        ["بنين عواد غني ذهب",0],
+        ["بنين ياسر رحمه رمام",5],
+        ["تبارك بردان علي شنون",4],
+        ["تبارك حسين عبد الله فندي",3],
+        ["تبارك عماد عواد شريف",4],
+        ["جنات منذر عبد الكريم زغيرون",5],
+        ["حسن بسام خير الله مزبان",2],
+        ["حسن حمد عودة عبد الله",3],
+        ["حسن علي حسين كزار",3],
+        ["حسن كامل ثامر عبد",4],
+        ["حسين علي محسن حمود",4],
+        ["حميده عجيل حاضر شبيب",4],
+        ["حنين احمد عبد الشريف محمد",2],
+        ["حنين جبار عبد راضي",3],
+        ["حنين حاتم عبد الواحد مظلوم",5],
+        ["حنين علي عذاب حنون",4],
+        ["حوراء هادي نعيم جودة",0],
+        ["ختام محمد حباب غدير",3],
+        ["دعاء احمد صادق حبيب",3],
+        ["دعاء رياض عباس كطان",2],
+        ["دعاء سلام عطيه حلو",4],
+        ["رفاء نجم عبد الحسن حنيدل",0],
+        ["رقية علي نعيمة عبد الحسين",2],
+        ["رقيه جميل عليوي حسين",2],
+        ["رقيه حسين حنون العيوس",3],
+        ["زهراء ثائر زامل جساب",3],
+        ["زهراء جاسم حبتان محمد",0],
+        ["زهراء جمال جاسم حامد",4],
+        ["زهراء حسين يونس كريم",3],
+        ["زهراء كاظم رزاق جابر",2],
+        ["زهراء ضياء طعمة عبيد",4],
+        ["زهراء عادل عطوان خضير",4],
+        ["زهراء عبد الله هاشم عبد الله",3],
+        ["زهراء عقيل سعيد جاسم",4],
+        ["زهراء مهند مدلول صبخه",4],
+        ["زهراء مؤيد مونس خشل",3],
+        ["زهراء نجاح صالح موسى",3],
+        ["زهراء وسام دخينه جواد",3],
+        ["زينب جابر مفتن شهاب",2],
+        ["زينب حيدر خشان عذاب",4],
+        ["زينب خليل ناظم فليح",4],
+        ["زينب سعد عبد الرزاق كاظم",4],
+        ["زينب ظاهر مسلم ادريس",5],
+        ["نرجس مهدي كريم حواس",3],
+        ["زينب كاتب يحيى فهد",4],
+        ["زينب لطيف وهب عزيز",2],
+        ["زينب متعب خلف محمد",2],
+        ["زينب مظفر عبد مهدي",3],
+        ["زينب هادي عباس جلوخ",0],
+        ["سامي احمد جودة صالح",3],
+        ["عباس جبار خنيطل ثجيل",3],
+        ["نبا علي حسين عبيد",2],
+        ["هدى راغب خليف بيريج",3],
+        ["ود ضياء صبري جويد",3],
+        ["زينب عبد الأمير زيد محيي",3],
+        ["محمد رعد حسين",5],
+        ["نور الهدى محمد طاهر",2],
+        ["سجاد احمد فليح عذافة",5],
+        ["زهراء هادي جبار رهيف",3],
+        ["محمد جاسم غافل",3],
+        ["خوله عبد مانع حسن",3],
+        ["سجاد حيدر زعيبل حنون",0],
+        ["سجى حيدر عواد عسكر",4],
+        ["سجى عبد العليم محسن فرهود",4],
+        ["صادق خالد وحيد ذخر",3],
+        ["صادق رشيد عذيب جاسم",4],
+        ["صفا عادل اهلال اكريم",4],
+        ["ضحى علي جبار محمد",5],
+        ["ضي احمد حامد عطيل",5],
+        ["طيبة محمد نعيم جابر",3],
+        ["عباس احمد شاكر عطا",3],
+        ["عباس حيدر حسن علي",3],
+        ["عقيل كريم زبتي راهي",3],
+        ["عقيل نافع خلف مطر",0],
+        ["علا حسين بشير زبن",0],
+        ["علاء عكاب حسن كشيش",3],
+        ["علي ابراهيم غانم شذر",3],
+        ["علي كريم عبيد تبينه",4],
+        ["علي محمد حسين بدر",3],
+        ["علي مرتضى رفيع وطين",2],
+        ["علي مقبل محسن عايد",3],
+        ["غدير شناوه مزهر خابط",3],
+        ["فاطمة الزهراء علاوي جلاب",0],
+        ["فاطمة عباس عبد الواحد خميس",5],
+        ["فاطمه رياض عويض حسين",2],
+        ["فاطمه سلام عبد المحسن مزهر",0],
+        ["فاطمه صلاح حسن عيسى",3],
+        ["فاطمه محمد فعيل يسر",2],
+        ["فاطمه منتصر يونس معيبد",0],
+        ["فاطمه وائل حسن جبر",0],
+        ["فائز حسان طويرش عوده",3],
+        ["فرقان احمد نعيم ياسر",0],
+        ["مجتبى مرتضى سلطان منصور",4],
+        ["محسن ضياء محمد سعدون",3],
+        ["محمد اسماعيل جميل عيفان",0],
+        ["محمد جبر محمد عبد",4],
+        ["محمد صحو حميد حطيحط",0],
+        ["مرتضى حيدر جبار عبد النبي",4],
+        ["مروه معالي عذيب نايف",4],
+        ["مريم ليث احمد عبد الوهاب",5],
+        ["مسار عادل حسين",0],
+        ["مصدق عزيز سعود عبد العزيز",4],
+        ["مقتدى مهند رميض حسين",3],
+        ["ملاذ علي ناجي حسن",5],
+        ["ملاك حسين خضير مزوحي",3],
+        ["ملاك علي نعمه جابر",5],
+        ["منتظر عدنان قاسم بزيع",3],
+        ["مهدي رسول جواد كاظم",3],
+        ["مواهب وادي كاظم محمد",2],
+        ["نبا علي حسين عبيد",0],
+        ["نبأ حيدر فاضل عباس",5],
+        ["نبأ خالد صالح دويش",0],
+        ["نبأ رياض خليف جالوغ",0],
+        ["نرجس حميد مطرب مصبح",3],
+        ["نرجس علي جميل عبد الحسن",3],
+        ["جاسم محمد لطيف",3],
+        ["نور الهدى صادق سالم جاسم",2],
+        ["نور حسين علي جبر",3],
+        ["نور حيدر عواد كاظم",0],
+        ["نور حيدر كامل صالح",2],
+        ["نورس عبد مانع حسن",3],
+        ["هبه حازم علي كاظم",2],
+        ["هدى وليد نادر خضير",3],
+        ["هيثم صاحب خضير هادي",3],
+        ["علي حسن وارد",2],
+        ["مصطفى سعد حميد حايف",4],
+        ["احمد صفاء حسين حاشوش",3],
+        ["احمد فاضل فهد منهي",2],
+        ["ازهار اسماعيل شعلان سالم",4],
+        ["اسيل عبد الحسين منسي طهيمز",3],
+        ["ايات نبيل عبد الامير مراد",3],
+        ["ايه علي محسن حاشوش",3],
+        ["أسراء خالد قاسم عويجل",4],
+        ["أيات جابر مسير ساجت",3],
+        ["بنين فائز هاشم محمد",5],
+        ["بنين مرتضى جابر صفوك",4],
+        ["ترتيل محمد صبري عبيد",3],
+        ["تقى خالد صبار ثجيل",5],
+        ["جادر احمد جاسم محمد",4],
+        ["حسين احمد محمد جياد",3],
+        ["حسين شلال عبد الرضا علي",5],
+        ["حسين عقيل خلف زايد",2],
+        ["حسين علي رحيم محمد",3],
+        ["حنين هادي كداس صافي",3],
+        ["حوراء علي رزاق عبد الصاحب",4],
+        ["حوراء غانم صبر عبد",4],
+        ["حوراء محمد عبد علي جويد",3],
+        ["حيدر حسين حرب عبد",3],
+        ["حيدر عبد الرضا ساچت",0],
+        ["دعاء عباس زكي عبد علي",4],
+        ["رانيا محمد عزيز محسن",4],
+        ["عذراء ماجد مطلك سالم",2],
+        ["رضا جعفر مطشر هزاع",5],
+        ["رغد رحيم كحط مجيد",5],
+        ["رقيه احمد راضي عبد علي",3],
+        ["روان ياسر عاجل ناصر",4],
+        ["رؤى علي حسين هليل",4],
+        ["ريام حيدر كامل نعيس",4],
+        ["سالم مشعل ناصر",4],
+        ["زهراء خضير عباس خضر",5],
+        ["زهراء رابي مطير مخور",2],
+        ["زهراء رسول طالب عبد الواحد",4],
+        ["زهراء ستار ثجيل",0],
+        ["زهراء عبد الحسن يونس",3],
+        ["زهراء علي ذياب زعيبل",5],
+        ["زهراء علي نزيل وثيج",4],
+        ["علي احمد عبد هوي",3],
+        ["زهراء كريم عطية",2],
+        ["زهراء محمد نجم حطاب",0],
+        ["محمد هاشم زاهي عريان",4],
+        ["زين العابدين غافل صباح عثمان",0],
+        ["زين العابدين كاظم غازي منشد",3],
+        ["زينب احمد خلف محمد",3],
+        ["زينب امين ثامر مجذاب",2],
+        ["زينب عبد الرزاق خلف عبد الرزاق",3],
+        ["زينب علي رزاق عبد الصاحب",4],
+        ["زينب علي عبد الرزاق ازلام",3],
+        ["زينب غافل عجيل فلغوص",0],
+        ["غصون علي حسين البوعظم",3],
+        ["فاطمة جعفر حسن رهيج",4],
+        ["فاطمه عقيل ناصر جابر",3],
+        ["كرار حيدر شريف ناصر",3],
+        ["محمد باقر عمار صبري خضير",3],
+        ["هدى عباس صهيل طعمه",4],
+        ["اساور عدنان عبود",4],
+        ["ايات وليد زايد",4],
+        ["محمد عبد الحكيم عبد الله سكران",3],
+        ["محمد عدنان هاشم عباس",3],
+        ["طيبه زيد خليف حذوان",4],
+        ["تمني هيثم جابر ازعيبل",4],
+        ["حوراء كريم جابر جاسم",4],
+        ["دنيا شلاش حميد ردام",4],
+        ["رونق قحطان شمران جحيل",3],
+        ["زهراء خالد جبر حريجه",5],
+        ["زهراء عليوي عبد العباس",2],
+        ["زينب شعيبث فرحان عاشور",4],
+        ["زينب هشام شنين مطشر",0],
+        ["زينه احمد عزيز شريف",2],
+        ["زينه فراس هاني ضايف",4],
+        ["زينه نبيل داخل خنياب",4],
+        ["ساره علاء عبد الحسين شهاب",5],
+        ["سكينه حامد جري حسن",5],
+        ["شكران نجم فيصل نجم",5],
+        ["شيماء مرتضى ناصر",2],
+        ["صابرين مرتضى رزاق نخيل",0],
+        ["صادق باسم ليلو حسين",3],
+        ["طفوف علي ناصر عطية",4],
+        ["طيبة فراس صالح سلطان",4],
+        ["طيبة مالك راضي ذياب",3],
+        ["طيبه تركي جبر علاوي",3],
+        ["طيبه حسين ناصر حسين",4],
+        ["عباس خلف حبيب هداد",3],
+        ["عباس شاكر موحان عايد",3],
+        ["عباس فاضل خضير زاجي",4],
+        ["عباس محمد فرهود محي",0],
+        ["رسل مصطفى عبد علي",3],
+        ["علي حسين سالم حسن",4],
+        ["علي صلاح عبادي عبد الله",3],
+        ["علي عباس عبد محيسن",2],
+        ["علي عمار علي عبد",4],
+        ["غصون كريم زاجي فرهود",4],
+        ["فاطمة الزهراء سلام صالح فيصل",3],
+        ["فاطمة عادل شاكر مزعل",3],
+        ["فاطمه عامر كتاب خضير",4],
+        ["فاطمه عبد الكاظم عاشور جلود",4],
+        ["فاطمه علاء محمد منصور",3],
+        ["فاطمه مالك صبار عبد",0],
+        ["قنوت حيدر رزوقي مهدي",3],
+        ["كوثر محمد صكبان جويد",3],
+        ["كوثر محمد نعمه ختروش",4],
+        ["كوثر هادي سلمان شهد",3],
+        ["محمد ادهم خالد دهيم",0],
+        ["اسراء يوسف زبن ثويني",4],
+        ["محمد عبد الكريم طاهر عجرش",3],
+        ["بنين محمد جبار حسن",4],
+        ["مرتضى احمد عبد الحسين محسن",4],
+        ["أيات مثنى صالح سعدون",4],
+        ["مصطفى حاتم عبد الرسول سلطان",3],
+        ["مصطفى عاشور ساير سلمان",3],
+        ["مصطفى عماد جواد كاظم",3],
+        ["معصومه ناجي قاسم جواد",3],
+        ["منتظر عدي كريم بدر",3],
+        ["منتظر فاخر هداد عبيد",0],
+        ["منتهى سعدون هداب عجيل",3],
+        ["منى ضياء جبار كاظم",5],
+        ["مها رحم فاضل عبد",4],
+        ["موسى حيدر مطر",3],
+        ["تقى شهيد جاسم فيصل",3],
+        ["نبأ عزيز عبد الواحد حسن",4],
+        ["نبأ علي عبد علي",4],
+        ["نرجس محمد حسين عباس",3],
+        ["نور رياض ليدان صخي",2],
+        ["نور فارس محمد عبد",2],
+        ["نورهان زمان كاظم صاحب",0],
+        ["هاجر كفاح حسن جواد",3],
+        ["هدى عباس صهيل طعمه",0],
+        ["هدى عبد المصطفى هليل موسى",2],
+        ["وسام علي حسين ناصر",3],
+        ["ياسين مدين هادي لفته",2],
+        ["يقين عدي رويس مكطوف",4],
+        ["زهراء حسن جاسم ساهي",3],
+        ["زين العابدين احمد حسن هاشم",3],
+        ["زهراء حيدر حسين ثويني",4],
+        ["بنين ناجي سالم صبوري",3],
+        ["زهراء فلاح حسن وادي",3],
+        ["بنين عماد شنيور عطب",3],
+        ["مودة اركان عبد الرزاق",2],
+        ["احمد غالب محمد",4],
+        ["احمد مرتضى اركان",4],
+        ["احمد وائل عتبار",5],
+        ["اروى اعجيمي جابر",4],
+        ["امير علي كريم",4],
+        ["اقتداء الزهراء محمد كريم",4],
+        ["امير حسن هادي عبد العالي",3],
+        ["امير عبد العباس",4],
+        ["امير علي صبار",4],
+        ["امين احمد قاسم",5],
+        ["انوار محمد صبار",3],
+        ["ايات حيدر عودان",3],
+        ["أمير فيصل هلال مهدي",2],
+        ["براق احسان كامل",3],
+        ["بسام إسماعيل طاهر",3],
+        ["بنين احمد جاسم",4],
+        ["بنين فيصل جابر",3],
+        ["تقى اسعد بردان",3],
+        ["جعفر عدنان كاظم",3],
+        ["حسن احمد عبد السلام كاظم",0],
+        ["حسن كامل جري",3],
+        ["حسن هبثم عطية كاظم",4],
+        ["حسين احمد قاسم",0],
+        ["حسين إسماعيل كاظم",3],
+        ["حنين صباح",0],
+        ["حنين محمد والي",3],
+        ["حوراء عباس علي",3],
+        ["حوراء عواد عطشان",0],
+        ["رانيه محمد عزيز",0],
+        ["رسل سعد منخي جبار",0],
+        ["رشيد سعد رشيد كعيم",3],
+        ["رقيه ناظم محيل",4],
+        ["زمزم عبد الهادي ارديني",3],
+        ["زهراء إسكندر بلاسم",4],
+        ["زهراء إيهاب عمران",4],
+        ["زهراء جعفر عيسى",4],
+        ["زهراء حيدر مزعل",2],
+        ["زهراء سلام ساجت",4],
+        ["زهراء صادق عبدالله",3],
+        ["زهراء صائب جاسب",3],
+        ["زهراء عبد علي محمد نايف",2],
+        ["زهراء علي نجم",3],
+        ["زهراء فلاح حسن",3],
+        ["زهراء كريم حسن",4],
+        ["زهراء مجيد طالب",4],
+        ["زينب جميل فاخر",3],
+        ["زينب حميد عبد حلو",3],
+        ["زينب حميد ماجد",0],
+        ["زينب خالد موسى",3],
+        ["زينب خليل عودة",0],
+        ["زينب علي بدر",3],
+        ["زينب علي حسين",4],
+        ["زينب علي محمد",0],
+        ["زينب ليث سيع",2],
+        ["سارة صفاء عبد الصاحب",3],
+        ["ساره علي محسن",0],
+        ["ساره محمد عودة",4],
+        ["سجاد كاظم محمد",0],
+        ["سجى عقيل ماجد سلطان",3],
+        ["سلوى باسم محمد",3],
+        ["شكران هاشم هادي خليف",3],
+        ["عذراء جواد حميد",4],
+        ["فاطمة مهند محمد",3],
+        ["فاطمه وائل حسن جبر",3],
+        ["منار فاضل دبيس",3],
+        ["نبأ علي عودة",3],
+        ["نور الهدى طعمة ضيدان",4],
+        ["هجران صالح راضي",4],
+        ["ياقوت وليد جبار حاجم",3],
+        ["نبأ سلمان طالب سلمان",3],
+        ["فاطمه نعيم مطشر",5],
+        ["اسيل عاجل عدوان",5],
+        ["فاطمة ماجد ثامر",3],
+        ["عمران حسين علي",3],
+        ["عباس محمد معيوف",4],
+        ["كوثر عبد الكاظم عبد العباس",3],
+        ["منتهى احمد راضي",3],
+        ["منار مصطفى سالم",3],
+        ["محمد هيثم هاني",3],
+        ["عباس حميد داخل",3],
+        ["مرتضى حميد جلوب",2],
+        ["أطياف فاضل عيسى",3],
+        ["اية محمد كاظم",2],
+        ["رباب محمد خضير طاعون",4],
+        ["رقيه حامد كاظم",3],
+        ["زهراء ضياء كامل",2],
+        ["زينب حسين وحيد",2],
+        ["زينب حيدر عصمت حسين",2],
+        ["ساره اثير مشتاق عبد الله",4],
+        ["شهد ستار فرهود",3],
+        ["طيبة عباس رحيل",0],
+        ["طيبة عزيز عبد الرضا",5],
+        ["طيبة محمد عبد الحسن",2],
+        ["طيبه سداد عبد الرضا خليف",3],
+        ["عباس صباح هادي",4],
+        ["عباس مالك جبار",2],
+        ["عباس محمود ثابت",3],
+        ["عباس مصطفى عبيد",3],
+        ["عذراء علي حاضر",0],
+        ["علي باسم محمد",4],
+        ["علي حازم جبار",5],
+        ["علي رحيم حميد",3],
+        ["علي عبد الرحيم سنيد",2],
+        ["غالب زيد خلف",2],
+        ["غدير جواد كاظم",5],
+        ["غفران عباس علي",5],
+        ["فاطمة احمد ثويني",0],
+        ["فاطمة غانم داوود",3],
+        ["فاطمة مجيد كاظم جبر",3],
+        ["فاطمة محسن ثجيل",2],
+        ["فاطمة مهند محمد",0],
+        ["فاطمه عبدالباري حسين",5],
+        ["فاطمه نعيم مطشر",0],
+        ["مجتبى عبد بريسم",2],
+        ["محمد عباس خلف",3],
+        ["محمد علي سليم",3],
+        ["محمد كريم كاظم",0],
+        ["محمد مرتضى عبد العالي",3],
+        ["محمد موسي عبد علي",4],
+        ["محمد ناصر حسين",4],
+        ["مريم حيدر سهر نعيمه",4],
+        ["مريم ليث فاخر",2],
+        ["مصطفى أنور مزهر",4],
+        ["مصطفى جاسم ديوان",3],
+        ["مصطفى زهير سعدون",2],
+        ["ملاك حمدي سنيد",0],
+        ["ملاك علي شنو",2],
+        ["منار رحيم حسن",5],
+        ["نبأ باسم ضهد",3],
+        ["نبأ رياض عزيز",0],
+        ["نور احسان علي",4],
+        ["نور احمد ناصر",0],
+        ["نور الهدى ضياء طه علي",3],
+        ["نور الهدى علي قاسم",2],
+        ["نور عواد عطشان",3],
+        ["نور نعمه تايه فزاع",0],
+        ["هادي اركان مجيد",0],
+        ["هاله عبد الفاخر عاشور جاسم",0],
+        ["هدى ريسان حسين",4],
+        ["مروه مجيد كاظم اسماعيل",3],
+        ["بدور رعد عقار عبد",4],
+        ["الزهراء كريم نعيم حسين",2],
+        ["الاء عبد الزهرة حسن",4],
+        ["امير حسين مناع",0],
+        ["اية محمد كاظم",0],
+        ["ايه حسين ذياب",3],
+        ["بتول ستار جبار",3],
+        ["بنبن جمال كامل",0],
+        ["بنين احمد نتيش نهر",4],
+        ["بنين صباح عباس",4],
+        ["بنين عدنان طاهر محسن",3],
+        ["بنين فيصل جابر",0],
+        ["تبارك حازم ياسين",4],
+        ["تبارك كاظم خريبط شريجي",5],
+        ["تبارك يونس جاسم",4],
+        ["جعفر ضياء رجيب",2],
+        ["جنات سلمان رغيل",4],
+        ["حسن جواد حسن سعد",5],
+        ["حسن حمد علي",3],
+        ["حسن علاء خميس",2],
+        ["حسن علي حسين",4],
+        ["حسن علي موزان",3],
+        ["حسين حيدر عزيز مجيد",0],
+        ["حسين عبد الكاظم ظاهرعبد",0],
+        ["حسين علي دنيف برغش",2],
+        ["حسين محسن حصاف",0],
+        ["حمود جبر حمود",0],
+        ["حميد جبار كاطع",2],
+        ["حنين صباح جبار",3],
+        ["حوراء علي ناجي ياسر",3],
+        ["حيدر جميل حسن",0],
+        ["حيدر سمير جخر",4],
+        ["دعاء احمد سليم",4],
+        ["رحمه باسم كاظم جبر",4],
+        ["رشا فارس عبيد عيد",4],
+        ["رضوان ستار جبار",4],
+        ["رقيه قاسم مجباس",4],
+        ["زهراء حسن عطشان كني",2],
+        ["زهراء حسين علي",3],
+        ["زهراء رسول فرحان",5],
+        ["زهراء رضوان حسين",2],
+        ["زهراء عدنان دخيل",3],
+        ["زهراء عقيل خماط عبد",4],
+        ["زهراء علاء عادل",2],
+        ["زهراء علي عوده",3],
+        ["زهراء ناصر عبد",3],
+        ["زهراء نزار عبد اللطيف",3],
+        ["زين العابدين علاء عبد الحسين",2],
+        ["زينب رشيد نور",4],
+        ["زينب رياض سالم",4],
+        ["زينب صالح ثجيل",3],
+        ["زينب صباح عبدالله",2],
+        ["هالة عبد الفاخر عاشور",3],
+        ["فاطمة جواد كاظم",3],
+        ["زينب ليث سبع",0],
+        ["زينب محمد شريف",5],
+        ["زينب مهدي حسن",3],
+        ["علي محمد عبد الحسين",4],
+        ["زينه جابر عدنان",4],
+        ["ساره علي محسن عبدالله",4],
+        ["احمد عباس عداي",3],
+        ["علي وليد خالد عطية",2],
+        ["سجى محمد ثجيل",4],
+        ["سما علي صيوان لغط",4],
+        ["شهد هادي لفتة",0],
+        ["ضحى ستار عجيل عليوي",4],
+        ["طيبة احمد شناوه",2],
+        ["فاطمة صباح ناهض",3],
+        ["فاطمه احمد عطية",3],
+        ["فاطمه عزيز خليل شفين",4],
+        ["مريم ميثم لطيف كاظم",4],
+        ["زهراء بهجت طاهر محيسن",4],
+        ["عبد الله قحطان رزاق",4],
+        ["سلام حمزه نعثول جريذي",3],
+        ["كرار عمار حسين سلمان",4],
+        ["سجاد محمد جعيز جلاب",4],
+        ["براء حكيم حسن",5],
+        ["بنبن جمال كامل",4],
+        ["تبارك سبتي حسن مسعد",4],
+        ["دعاء كريم مواشر",3],
+        ["زهراء ستار ثجيل",2],
+        ["زهراء علي معيوف",4],
+        ["زينب حسين حربي",3],
+        ["زينب محمد كاظم",4],
+        ["زينب هيثم حبيب",2],
+        ["سجى علي سعدون",3],
+        ["سرى سرحان عاجل",0],
+        ["شهد هادي لفتة",2],
+        ["صابرين صالح عاشور",3],
+        ["ضحى حسين عطشان",5],
+        ["عباس احمد نعيم مطشر",4],
+        ["عباس جميل محمد",0],
+        ["عباس خليل جوعان",2],
+        ["عباس رعد كاظم",0],
+        ["عبد العزيز محمد كاطع",3],
+        ["عبدالله فاتك نعيم ثامر",0],
+        ["عبدالله ربح حسين",5],
+        ["علي جواد كاظم",3],
+        ["علي حازم جبار",0],
+        ["علي سعد عبد الرضا",2],
+        ["علي فاضل رزاق",3],
+        ["علي كاظم محمد",0],
+        ["علي مسعد حساب",3],
+        ["فاطمة رهيف صباح",5],
+        ["فاطمة عادل علي",0],
+        ["فاطمه احمد ماجد عبد الجليل",3],
+        ["فاطمه عبد الكاظم عاشور جلود",0],
+        ["كرار سعد عبد",4],
+        ["كوثر احسان فليح حسين",4],
+        ["مجتبى صلاح داود",3],
+        ["محمد حمزه محمد",0],
+        ["محمد رضا عماد نعمة",3],
+        ["محمد طالب علوان هاشم",4],
+        ["محمد علي جاسم",4],
+        ["محمد مرتضى عبد العالي",0],
+        ["مريم داود سليم",4],
+        ["مريم رزاق حاجم",4],
+        ["مريم عبد الأمير اعتيوي",3],
+        ["مصطفى ستار جاسم",4],
+        ["معصومه مصطفى حسن",2],
+        ["مقتدى حسين مطشر",3],
+        ["مقتدى غني فليح",2],
+        ["مقتدى مؤيد غالب جبار",4],
+        ["منتظر حسين عبد الرضا",3],
+        ["منتظر طالب حبيب",3],
+        ["منى باسم حسين راضي",3],
+        ["نبأ رياض عزيز",2],
+        ["نبأ كاظم حسين",5],
+        ["ندى عباس عطشان",3],
+        ["نرجس فلاح حسن علي",5],
+        ["نور نعمة تايه",0],
+        ["نوره سالم عودة",2],
+        ["هاجر احمد ماهود",2],
+        ["ياسر عمار خضير",4],
+        ["هبه وسام كريم",4],
+        ["هدى عواد فرج",3],
+        ["يوسف جابر جويد",4],
+        ["زينب غانم ثامر كصاد",4],
+        ["زهراء سالم نجم عبد الله",5],
+        ["خمائل مضر فاضل هارون",5],
+        ["زينب نهاد طعمه خلف",3],
+        ["سجاد منير حمود",5],
+        ["تبارك سمير وادي عبد",5],
+        ["زينب عبد الأمير عزيز",2]
+        ];
+
+        function normalizeChar(ch) {
+          return ch
+            .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+            .replace(/[أإآٱ]/g, "ا")
+            .replace(/ة/g, "ه")
+            .replace(/ى/g, "ي")
+            .replace(/ؤ/g, "و")
+            .replace(/ئ/g, "ي")
+            .replace(/چ/g, "ج");
+        }
+
+        function normalizeArabic(str) {
+          if (!str) return "";
+          return normalizeChar(String(str)).replace(/\s+/g, " ").trim();
+        }
+
+        function tokenizeQuery(q) {
+          return normalizeArabic(q).split(" ").filter(Boolean);
+        }
+
+        const STUDENTS = RAW_RECORDS.map(function (entry, idx) {
+          return {
+            id: idx,
+            name: entry[0],
+            normalizedName: normalizeArabic(entry[0]),
+            score: entry[1],
+          };
+        });
+
+        function rankMatches(query) {
+          const normalizedQuery = normalizeArabic(query);
+          const tokens = tokenizeQuery(query);
+          if (!tokens.length) return [];
+
+          return STUDENTS.filter(function (student) {
+            return tokens.every(function (token) {
+              return student.normalizedName.indexOf(token) !== -1;
+            });
+          }).sort(function (a, b) {
+            const aExact = a.normalizedName === normalizedQuery ? 0 : 1;
+            const bExact = b.normalizedName === normalizedQuery ? 0 : 1;
+            if (aExact !== bExact) return aExact - bExact;
+
+            const aStarts = a.normalizedName.startsWith(normalizedQuery) ? 0 : 1;
+            const bStarts = b.normalizedName.startsWith(normalizedQuery) ? 0 : 1;
+            if (aStarts !== bStarts) return aStarts - bStarts;
+
+            const aFirst = a.normalizedName.startsWith(tokens[0]) ? 0 : 1;
+            const bFirst = b.normalizedName.startsWith(tokens[0]) ? 0 : 1;
+            if (aFirst !== bFirst) return aFirst - bFirst;
+
+            if (a.normalizedName.length !== b.normalizedName.length) {
+              return a.normalizedName.length - b.normalizedName.length;
+            }
+            return a.name.localeCompare(b.name, "ar");
+          });
+        }
+
+        function appendHighlightedName(container, name, query) {
+          const tokens = tokenizeQuery(query);
+          if (!tokens.length) {
+            container.textContent = name;
+            return;
+          }
+
+          const normChars = [];
+          const origIndices = [];
+          for (let i = 0; i < name.length; i++) {
+            const norm = normalizeChar(name[i]);
+            if (norm) {
+              normChars.push(norm);
+              origIndices.push(i);
+            }
+          }
+
+          const normStr = normChars.join("");
+          const mask = new Array(name.length).fill(false);
+
+          for (let t = 0; t < tokens.length; t++) {
+            const token = tokens[t];
+            let pos = 0;
+            while (pos < normStr.length) {
+              const found = normStr.indexOf(token, pos);
+              if (found === -1) break;
+              for (let k = found; k < found + token.length; k++) {
+                mask[origIndices[k]] = true;
+              }
+              pos = found + token.length;
+            }
+          }
+
+          let currentText = "";
+          let currentHighlight = Boolean(mask[0]);
+
+          function flush() {
+            if (!currentText) return;
+            if (currentHighlight) {
+              const mark = document.createElement("mark");
+              mark.textContent = currentText;
+              container.appendChild(mark);
+            } else {
+              container.appendChild(document.createTextNode(currentText));
+            }
+          }
+
+          for (let i = 0; i < name.length; i++) {
+            if (mask[i] === currentHighlight) {
+              currentText += name[i];
+            } else {
+              flush();
+              currentHighlight = mask[i];
+              currentText = name[i];
+            }
+          }
+          flush();
+        }
+
+        function getToneClass(score) {
+          if (score === 5) return "tone-full";
+          if (score === 4) return "tone-good";
+          if (score === 3) return "tone-mid";
+          return "tone-low";
+        }
+
+        function createArrowSvg() {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "suggestion-arrow");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          const p1 = document.createElementNS(ns, "path");
+          p1.setAttribute("d", "m12 19-7-7 7-7");
+          const p2 = document.createElementNS(ns, "path");
+          p2.setAttribute("d", "M19 12H5");
+          svg.appendChild(p1);
+          svg.appendChild(p2);
+          return svg;
+        }
+
+        const searchForm = document.getElementById("searchForm");
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("clearBtn");
+        const validationBox = document.getElementById("validationBox");
+        const emptyBox = document.getElementById("emptyBox");
+        const suggestionsList = document.getElementById("suggestionsList");
+        const resultWrap = document.getElementById("resultWrap");
+        const resultCard = document.getElementById("resultCard");
+        const resultName = document.getElementById("resultName");
+        const resultScore = document.getElementById("resultScore");
+        const scoreRow = document.getElementById("scoreRow");
+        const resetBtn = document.getElementById("resetBtn");
+
+        let currentSuggestions = [];
+        let activeIndex = -1;
+        let selectedStudent = null;
+
+        function setHidden(el, hide) {
+          if (hide) el.classList.add("hidden");
+          else el.classList.remove("hidden");
+        }
+
+        function showValidation(message) {
+          validationBox.textContent = message;
+          setHidden(validationBox, false);
+          setHidden(emptyBox, true);
+        }
+
+        function hideValidation() {
+          setHidden(validationBox, true);
+        }
+
+        function updateActiveHighlight() {
+          const buttons = suggestionsList.querySelectorAll(".suggestion-btn");
+          buttons.forEach(function (btn, idx) {
+            const isActive = idx === activeIndex;
+            btn.classList.toggle("is-active", isActive);
+            btn.parentElement.setAttribute("aria-selected", isActive ? "true" : "false");
+            if (isActive) {
+              btn.scrollIntoView({ block: "nearest" });
+            }
+          });
+        }
+
+        function renderSuggestions(query) {
+          suggestionsList.textContent = "";
+          const trimmed = query.trim();
+
+          if (!trimmed || selectedStudent) {
+            currentSuggestions = [];
+            activeIndex = -1;
+            setHidden(suggestionsList, true);
+            setHidden(emptyBox, true);
+            return;
+          }
+
+          currentSuggestions = rankMatches(trimmed).slice(0, 20);
+          activeIndex = -1;
+
+          if (!currentSuggestions.length) {
+            setHidden(suggestionsList, true);
+            setHidden(emptyBox, false);
+            return;
+          }
+
+          setHidden(emptyBox, true);
+          const frag = document.createDocumentFragment();
+
+          currentSuggestions.forEach(function (student, index) {
+            const li = document.createElement("li");
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", "false");
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "suggestion-btn";
+            btn.addEventListener("click", function () {
+              selectStudent(student);
+            });
+            btn.addEventListener("mouseenter", function () {
+              activeIndex = index;
+              updateActiveHighlight();
+            });
+
+            const span = document.createElement("span");
+            span.className = "suggestion-name";
+            appendHighlightedName(span, student.name, trimmed);
+
+            btn.appendChild(span);
+            btn.appendChild(createArrowSvg());
+            li.appendChild(btn);
+            frag.appendChild(li);
+          });
+
+          suggestionsList.appendChild(frag);
+          setHidden(suggestionsList, false);
+        }
+
+        function selectStudent(student) {
+          selectedStudent = student;
+          searchInput.value = student.name;
+          setHidden(clearBtn, false);
+          hideValidation();
+          setHidden(emptyBox, true);
+          setHidden(suggestionsList, true);
+          currentSuggestions = [];
+          activeIndex = -1;
+
+          resultName.textContent = student.name;
+          resultScore.textContent = String(student.score);
+          scoreRow.setAttribute("aria-label", student.score + " من 5");
+          resultCard.className = "result-card " + getToneClass(student.score);
+          resultCard.setAttribute("aria-label", "درجة الطالب " + student.name);
+
+          // إعادة تشغيل الحركة البصرية بسلاسة عند تغيير الطالب
+          setHidden(resultWrap, false);
+          resultCard.style.animation = "none";
+          void resultCard.offsetWidth;
+          resultCard.style.animation = "";
+
+          setTimeout(function () {
+            resultWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 40);
+        }
+
+        function clearAll(focusInput) {
+          selectedStudent = null;
+          searchInput.value = "";
+          setHidden(clearBtn, true);
+          hideValidation();
+          setHidden(emptyBox, true);
+          setHidden(suggestionsList, true);
+          setHidden(resultWrap, true);
+          currentSuggestions = [];
+          activeIndex = -1;
+          if (focusInput) {
+            setTimeout(function () {
+              searchInput.focus();
+            }, 30);
+          }
+        }
+
+        function submitSearch() {
+          const trimmed = searchInput.value.trim();
+          if (!trimmed) {
+            selectedStudent = null;
+            setHidden(resultWrap, true);
+            showValidation("يرجى كتابة اسم الطالب أولاً.");
+            return;
+          }
+
+          if (activeIndex >= 0 && currentSuggestions[activeIndex]) {
+            selectStudent(currentSuggestions[activeIndex]);
+            return;
+          }
+
+          const matches = currentSuggestions.length ? currentSuggestions : rankMatches(trimmed);
+          if (matches.length) {
+            selectStudent(matches[0]);
+            return;
+          }
+
+          selectedStudent = null;
+          setHidden(resultWrap, true);
+          showValidation("لم يتم العثور على طالب بهذا الاسم. جرّب كتابة الاسم الأول أو جزء منه.");
+        }
+
+        searchInput.addEventListener("input", function () {
+          selectedStudent = null;
+          setHidden(resultWrap, true);
+          hideValidation();
+          setHidden(clearBtn, searchInput.value.length === 0);
+          renderSuggestions(searchInput.value);
+        });
+
+        searchInput.addEventListener("keydown", function (e) {
+          const isOpen = !suggestionsList.classList.contains("hidden") && currentSuggestions.length > 0;
+          if (e.key === "ArrowDown" && isOpen) {
+            e.preventDefault();
+            activeIndex = activeIndex < currentSuggestions.length - 1 ? activeIndex + 1 : 0;
+            updateActiveHighlight();
+          } else if (e.key === "ArrowUp" && isOpen) {
+            e.preventDefault();
+            activeIndex = activeIndex > 0 ? activeIndex - 1 : currentSuggestions.length - 1;
+            updateActiveHighlight();
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            submitSearch();
+          } else if (e.key === "Escape" && searchInput.value.trim()) {
+            clearAll(false);
+          }
+        });
+
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          submitSearch();
+        });
+
+        clearBtn.addEventListener("click", function () {
+          clearAll(true);
+        });
+
+        resetBtn.addEventListener("click", function () {
+          clearAll(true);
+        });
+      })();
+    </script>
   </body>
 </html>
